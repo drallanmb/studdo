@@ -1,0 +1,72 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "title": "Fundamentos",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 2290
+    },
+    {
+      "file": "Tipografia.dc.html",
+      "title": "Tipografia",
+      "x": 1080,
+      "y": 0,
+      "w": 880,
+      "h": 1420
+    },
+    {
+      "file": "Elevacao.dc.html",
+      "title": "Elevação e forma",
+      "x": 2060,
+      "y": 0,
+      "w": 880,
+      "h": 1620
+    },
+    {
+      "file": "Componentes.dc.html",
+      "title": "Componentes",
+      "x": 0,
+      "y": 2430,
+      "w": 960,
+      "h": 1900
+    },
+    {
+      "file": "Pendencias.dc.html",
+      "title": "Decisões abertas",
+      "x": 1080,
+      "y": 2430,
+      "w": 800,
+      "h": 1680
+    },
+    {
+      "file": "Personagens.dc.html",
+      "title": "Personagens e objetos",
+      "x": 0,
+      "y": 4470,
+      "w": 1400,
+      "h": 1560
+    },
+    {
+      "file": "Graficos.dc.html",
+      "title": "Sistema gráfico",
+      "x": 1520,
+      "y": 4470,
+      "w": 1400,
+      "h": 1680
+    }
+  ],
+  "annotations": [
+    {
+      "id": "nota-origem",
+      "x": 2060,
+      "y": 2430,
+      "w": 420,
+      "text": "A fonte de verdade e packages/studdo-ui: tokens --sd-*, componentes e docs. O app nao declara valor nenhum, so mapeia esses tokens para os utilitarios do Tailwind.\n\nA referencia escrita completa fica em design.md, na raiz do repositorio."
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,342 @@
+@import "./tokens.css";
+
+/* Studdo — estilos dos componentes.
+   Regra geral: contorno de 3px em tinta e sombra sólida sem blur. Se um
+   elemento não tem os dois, ele não pertence a este sistema. */
+
+/* ---------------------------------------------------------------- base */
+
+/* Cada componente carrega a propria fonte. Depender de um wrapper .sd-root
+   quebra assim que alguem solta um Card fora dele - e o agente de design faz
+   exatamente isso. Sem esta regra o texto cai na serifada do navegador. */
+.sd-card,
+.sd-chip,
+.sd-kicker,
+.sd-bubble,
+.sd-glyph,
+.sd-btn,
+.sd-tab,
+.sd-accordion,
+.sd-accordion__summary,
+.sd-accordion__body,
+.sd-progress,
+.sd-segments {
+  font-family: var(--sd-font-body);
+}
+
+.sd-tab__label,
+.sd-glyph {
+  font-family: var(--sd-font-display);
+}
+
+.sd-root {
+  background: var(--sd-cream);
+  color: var(--sd-ink);
+  font-family: var(--sd-font-body);
+  text-rendering: optimizeLegibility;
+}
+
+.sd-display {
+  font-family: var(--sd-font-display);
+  font-weight: 800;
+  letter-spacing: var(--sd-tracking-display);
+}
+
+/* Elevação tátil: o elemento se move quando você toca nele. Só controles. */
+.sd-tactile {
+  border: var(--sd-border) solid var(--sd-ink);
+  box-shadow: var(--sd-shadow-md);
+  transition: transform var(--sd-transition), box-shadow var(--sd-transition),
+    background-color var(--sd-transition);
+}
+.sd-tactile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--sd-shadow-hover);
+}
+.sd-tactile:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--sd-shadow-active);
+}
+
+.sd-tactile:focus-visible,
+.sd-focusable:focus-visible {
+  outline: 3px solid var(--sd-purple);
+  outline-offset: 4px;
+}
+
+/* Tons de superfície */
+.sd-tone-white { background: var(--sd-white); }
+.sd-tone-cream { background: var(--sd-cream); }
+.sd-tone-solar { background: var(--sd-yellow); }
+.sd-tone-soft { background: var(--sd-yellow-soft); }
+.sd-tone-sky { background: var(--sd-sky); }
+.sd-tone-coral { background: var(--sd-coral); }
+.sd-tone-lavender { background: var(--sd-lav-200); }
+.sd-tone-ink { background: var(--sd-ink); color: var(--sd-white); }
+
+/* --------------------------------------------------------------- botão */
+
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--sd-target-lg);
+  padding: 12px 24px;
+  border-radius: var(--sd-radius-md);
+  font-family: var(--sd-font-body);
+  font-style: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: var(--sd-tracking-caps);
+  text-align: center;
+  text-decoration: none;
+  color: var(--sd-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sd-btn--primary { background: var(--sd-yellow); }
+.sd-btn--secondary { background: var(--sd-white); }
+.sd-btn--inverse { background: var(--sd-ink); color: var(--sd-white); }
+.sd-btn--lg { min-height: 56px; padding: 16px 28px; font-size: 15px; }
+.sd-btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.sd-btn[disabled]:hover,
+.sd-btn[disabled]:active { transform: none; box-shadow: var(--sd-shadow-md); }
+
+/* ---------------------------------------------------------------- card */
+
+.sd-card {
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-lg);
+  padding: 24px;
+}
+.sd-card--sm { box-shadow: var(--sd-shadow-sm); }
+.sd-card--md { box-shadow: var(--sd-shadow-md); }
+.sd-card--lg { box-shadow: var(--sd-shadow-lg); }
+
+/* Card não-clicável sobe, mas não mexe na sombra — isso é do .sd-tactile,
+   reservado a controles. */
+.sd-card--interactive {
+  transition: transform 200ms ease;
+}
+.sd-card--interactive:hover { transform: translateY(-4px); }
+
+/* ---------------------------------------------------------- chip/kicker */
+
+.sd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sd-ink);
+}
+.sd-chip--sm { padding: 6px 12px; font-size: 13px; }
+.sd-chip--elevated { box-shadow: var(--sd-shadow-sm); }
+
+.sd-kicker {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-yellow);
+  box-shadow: var(--sd-shadow-sm);
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: var(--sd-tracking-kicker);
+  color: var(--sd-ink);
+}
+
+/* ----------------------------------------------------------- progresso */
+
+.sd-progress {
+  height: 16px;
+  overflow: hidden;
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-cream);
+}
+.sd-progress__fill {
+  height: 100%;
+  background: var(--sd-yellow);
+  transition: width 300ms ease;
+}
+
+.sd-segments {
+  display: grid;
+  gap: 4px;
+  height: 16px;
+}
+.sd-segments__cell {
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: 2px;
+  background: var(--sd-white);
+}
+
+/* ---------------------------------------------------------------- abas */
+
+.sd-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sd-tabs--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.sd-tab {
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-lg);
+  background: var(--sd-white);
+  padding: 16px;
+  font-family: var(--sd-font-body);
+  font-style: inherit;
+  text-align: left;
+  color: var(--sd-ink);
+  cursor: pointer;
+  transition: transform var(--sd-transition), box-shadow var(--sd-transition),
+    background-color var(--sd-transition);
+}
+.sd-tab:hover { background: var(--sd-yellow-soft); }
+.sd-tab[aria-selected="true"] {
+  background: var(--sd-yellow);
+  box-shadow: 6px 6px 0 var(--sd-ink);
+  transform: translate(-4px, -4px);
+}
+.sd-tab__label {
+  display: block;
+  font-family: var(--sd-font-display);
+  font-weight: 900;
+  letter-spacing: var(--sd-tracking-display);
+  font-size: 20px;
+}
+.sd-tab__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ----------------------------------------------------------- accordion */
+
+.sd-accordion { display: flex; flex-direction: column; gap: 14px; }
+.sd-accordion__item {
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-lg);
+  background: var(--sd-white);
+  box-shadow: 4px 4px 0 var(--sd-ink);
+}
+.sd-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 20px;
+  font-size: 17px;
+  font-weight: 900;
+  list-style: none;
+  cursor: pointer;
+}
+.sd-accordion__summary::-webkit-details-marker { display: none; }
+.sd-accordion__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-yellow);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform var(--sd-transition);
+}
+.sd-accordion__item[open] .sd-accordion__mark { transform: rotate(45deg); }
+.sd-accordion__body {
+  margin: 0;
+  border-top: var(--sd-border-thin) solid var(--sd-ink);
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--sd-muted);
+}
+
+/* -------------------------------------------------------------- balões */
+
+.sd-bubble {
+  max-width: 84%;
+  margin: 0;
+  padding: 12px 14px;
+  border: var(--sd-border) solid var(--sd-ink);
+  box-shadow: 4px 4px 0 var(--sd-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+/* Um canto reto marca quem fala. */
+.sd-bubble--tutor {
+  border-radius: var(--sd-radius-lg) var(--sd-radius-lg) var(--sd-radius-lg) 0;
+  background: var(--sd-white);
+}
+.sd-bubble--student {
+  margin-left: auto;
+  border-radius: var(--sd-radius-lg) var(--sd-radius-lg) 0 var(--sd-radius-lg);
+  background: var(--sd-sky);
+}
+
+/* --------------------------------------------------------------- glifo */
+
+.sd-glyph {
+  display: grid;
+  place-items: center;
+  width: var(--sd-target);
+  height: var(--sd-target);
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-sm);
+  background: var(--sd-white);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--sd-ink);
+}
+.sd-glyph--sm { width: 34px; height: 34px; font-size: 17px; }
+
+/* --------------------------------------------------------------- ícone */
+
+.sd-icon {
+  display: block;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* ------------------------------------------------------------- padrões */
+
+.sd-checker {
+  background-image: linear-gradient(45deg, var(--sd-yellow) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--sd-yellow) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--sd-yellow) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--sd-yellow) 75%);
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-tactile,
+  .sd-tab,
+  .sd-card--interactive,
+  .sd-progress__fill,
+  .sd-accordion__mark {
+    transition-duration: 0.01ms !important;
+  }
+}

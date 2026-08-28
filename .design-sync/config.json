@@ -1,0 +1,38 @@
+{
+  "projectId": "75d9a418-29c2-4191-828c-adafaf9b35ee",
+  "shape": "package",
+  "pkg": "@studdo/ui",
+  "globalName": "StuddoUI",
+  "buildCmd": "npm run build -w @studdo/ui",
+  "cssEntry": "dist/styles.css",
+  "tokensGlob": "dist/tokens.css",
+  "overrides": {
+    "Button": {
+      "cardMode": "column"
+    },
+    "Cores": {
+      "cardMode": "single",
+      "primaryStory": "Fundacao"
+    },
+    "Tipografia": {
+      "cardMode": "single",
+      "primaryStory": "Fundacao"
+    },
+    "Elevacao": {
+      "cardMode": "single",
+      "primaryStory": "Fundacao"
+    },
+    "Anatomia": {
+      "cardMode": "single",
+      "primaryStory": "Fundacao"
+    },
+    "Graficos": {
+      "cardMode": "single",
+      "primaryStory": "Fundacao"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md",
+  "docsDir": "docs",
+  "guidelinesGlob": "docs/guides/**/*.md",
+  "tokensPkg": "@studdo/ui"
+}

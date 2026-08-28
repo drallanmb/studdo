@@ -1,0 +1,203 @@
+/* ---- Moldura da prévia. Prefixo pv- para não colidir com sd-* nem com o
+   Tailwind da aplicação. Usa os mesmos tokens --sd-* do pacote. ---- */
+
+body { background: var(--sd-cream); }
+
+.pv-rail {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border-bottom: var(--sd-border) solid var(--sd-ink);
+  background: var(--sd-ink);
+  color: var(--sd-white);
+  font-family: var(--sd-font-body);
+}
+
+.pv-brand {
+  display: inline-flex;
+  align-items: center;
+  margin-right: auto;
+  font-family: var(--sd-font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  color: var(--sd-white);
+}
+.pv-brand span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-yellow);
+  font-size: 13px;
+  color: var(--sd-ink);
+}
+
+.pv-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.pv-tab {
+  min-height: 38px;
+  padding: 8px 16px;
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-white);
+  box-shadow: 3px 3px 0 #241809;
+  font-family: var(--sd-font-body);
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: var(--sd-tracking-caps);
+  text-transform: uppercase;
+  color: var(--sd-ink);
+  cursor: pointer;
+  transition: transform var(--sd-transition), box-shadow var(--sd-transition),
+    background-color var(--sd-transition);
+}
+.pv-tab:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #241809; }
+.pv-tab:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #241809; }
+.pv-tab[aria-selected="true"] { background: var(--sd-yellow); }
+.pv-tab:focus-visible { outline: 3px solid var(--sd-sky); outline-offset: 3px; }
+
+.pv-note {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #d9c9b5;
+}
+
+.pv-view[hidden] { display: none; }
+
+/* ---- painel de tokens ---- */
+
+.pv-doc {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  font-family: var(--sd-font-body);
+  color: var(--sd-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.pv-doc h2 {
+  margin: 0;
+  font-family: var(--sd-font-display);
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: var(--sd-tracking-display);
+  text-wrap: balance;
+}
+.pv-doc h3 {
+  margin: 0 0 18px;
+  font-family: var(--sd-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: var(--sd-tracking-display);
+}
+.pv-lede {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--sd-muted);
+}
+.pv-rule {
+  margin: 0;
+  padding: 20px 22px;
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-lg);
+  background: var(--sd-yellow-soft);
+  box-shadow: var(--sd-shadow-md);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+.pv-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+
+.pv-swatch {
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--sd-shadow-sm);
+  background: var(--sd-white);
+}
+.pv-swatch__chip { height: 84px; border-bottom: var(--sd-border) solid var(--sd-ink); }
+.pv-swatch__meta { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.pv-swatch__name { font-size: 13px; font-weight: 900; }
+.pv-swatch__hex {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sd-muted);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.pv-specs { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pv-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: var(--sd-border) solid var(--sd-ink);
+  border-radius: var(--sd-radius-lg);
+  background: var(--sd-white);
+  box-shadow: var(--sd-shadow-sm);
+}
+.pv-spec__label { font-size: 12px; font-weight: 900; letter-spacing: var(--sd-tracking-caps); text-transform: uppercase; color: var(--sd-muted); }
+.pv-demo { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; padding: 6px 0 4px; }
+.pv-box { display: grid; place-items: center; width: 62px; height: 62px; border: var(--sd-border) solid var(--sd-ink); background: var(--sd-yellow); font-size: 11px; font-weight: 900; }
+.pv-box--r1 { border-radius: var(--sd-radius-sm); }
+.pv-box--r2 { border-radius: var(--sd-radius-md); }
+.pv-box--r3 { border-radius: var(--sd-radius-lg); }
+.pv-box--r4 { border-radius: var(--sd-radius-xl); }
+.pv-box--r5 { border-radius: var(--sd-radius-pill); }
+.pv-box--e1 { box-shadow: var(--sd-shadow-sm); border-radius: var(--sd-radius-md); }
+.pv-box--e2 { box-shadow: var(--sd-shadow-md); border-radius: var(--sd-radius-md); }
+.pv-box--e3 { box-shadow: var(--sd-shadow-lg); border-radius: var(--sd-radius-md); }
+.pv-caption { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--sd-muted); }
+
+.pv-type { display: flex; flex-direction: column; gap: 22px; }
+.pv-type__row { display: flex; flex-direction: column; gap: 6px; }
+.pv-type__sample { margin: 0; color: var(--sd-ink); }
+.pv-type__meta { font-size: 12px; font-weight: 800; letter-spacing: var(--sd-tracking-caps); text-transform: uppercase; color: var(--sd-muted); }
+
+.pv-scroll { overflow-x: auto; }
+.pv-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
+.pv-table th, .pv-table td {
+  padding: 12px 14px;
+  border-bottom: var(--sd-border-thin) solid var(--sd-ink);
+  text-align: left;
+  font-weight: 700;
+}
+.pv-table th { font-size: 12px; font-weight: 900; letter-spacing: var(--sd-tracking-caps); text-transform: uppercase; color: var(--sd-muted); }
+.pv-table td:first-child { font-weight: 900; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-tab { transition-duration: 0.01ms; }
+}
+
+/* A página /ui é uma prova de biblioteca em grade fixa de 3 colunas — ela não
+   é responsiva por design. Rola dentro do próprio painel para que o corpo da
+   página nunca role na horizontal. */
+.pv-view--wide { overflow-x: auto; }
+
+@media (max-width: 760px) {
+  .pv-note { display: none; }
+  .pv-rail { gap: 10px; padding: 8px 14px; }
+  .pv-brand { font-size: 19px; }
+  .pv-brand span { width: 21px; height: 21px; font-size: 11px; }
+  .pv-tab { min-height: 34px; padding: 6px 12px; font-size: 11.5px; }
+  .pv-doc { padding: 40px 18px 72px; gap: 44px; }
+  .pv-doc h2 { font-size: 27px; }
+}

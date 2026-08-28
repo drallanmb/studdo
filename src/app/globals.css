@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/* O CSS do pacote entra pelo layout.tsx, não por @import daqui: ele começa com
+   um @import url() do Google Fonts, e o Tailwind inlina o arquivo inteiro no
+   meio deste — jogando esse @import depois de regras, onde o CSS não parseia.
+   Importado pelo layout, o arquivo é processado sozinho e o @import fica no topo.
+
+   Os valores do sistema vivem em packages/studdo-ui/src/tokens.css, como --sd-*.
+   Este arquivo não declara valor nenhum: só mapeia aqueles tokens para os
+   utilitários do Tailwind que a landing usa. Se um hex aparecer aqui, ele já
+   divergiu do pacote — que é a fonte de verdade desde 27/08/2026. */
+@theme inline {
+  --color-background: var(--sd-cream);
+  --color-foreground: var(--sd-ink);
+
+  /* "solar" aqui é o nome do amarelo, não da marca: o próprio pacote mantém
+     tone="solar" para esse tom. A marca chama-se Studdo. */
+  --color-solar: var(--sd-yellow);
+  --color-solar-soft: var(--sd-yellow-soft);
+  --color-solar-cream: var(--sd-cream);
+
+  --color-ink: var(--sd-ink);
+  --color-muted-ink: var(--sd-muted);
+  --color-coral: var(--sd-coral);
+  --color-sky-pop: var(--sd-sky);
+  --color-purple-pop: var(--sd-purple);
+
+  --color-lav-50: var(--sd-lav-50);
+  --color-lav-100: var(--sd-lav-100);
+  --color-lav-200: var(--sd-lav-200);
+  --color-lav-300: var(--sd-lav-300);
+
+  --font-sans: var(--sd-font-display);
+  --font-body: var(--sd-font-body);
+
+  /* Elevação como utilitário. Sem isto a única saída era escrever
+     `shadow-[5px_5px_0_#4a3220]` — o hex cru que o design.md §12 cobra.
+     São três níveis e nenhum a mais: sm para chip e ícone, md para card e
+     botão, lg para moldura e painel. Os outros cinco tamanhos que existiam
+     no tutor eram deriva, não intenção. */
+  --shadow-sd-sm: var(--sd-shadow-sm);
+  --shadow-sd-md: var(--sd-shadow-md);
+  --shadow-sd-lg: var(--sd-shadow-lg);
+}
+
+/* Estas regras PRECISAM ficar em @layer base. Fora de layer elas venceriam os
+   utilitários do Tailwind, que são layered — e aí `a { color: inherit }` mata
+   todo `text-*` aplicado a um link. Foi assim que o CTA final ficou com texto
+   da mesma cor do fundo, invisível, sem ninguém notar. */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--sd-cream);
+    color: var(--sd-ink);
+    font-family: var(--sd-font-body);
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  summary {
+    font: inherit;
+  }
+}
+
+/* Caixa baixa desde 27/08/2026: o rótulo de seção deixou de gritar. O tracking
+   caiu junto — 0.12em era compensação de caixa alta e em minúscula esparrama. */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: var(--sd-border-thin) solid var(--sd-ink);
+  border-radius: var(--sd-radius-pill);
+  background: var(--sd-yellow);
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: var(--sd-tracking-kicker);
+  box-shadow: var(--sd-shadow-sm);
+}
+
+/* O par do .section-kicker, para as duas dobras que abrem e fecham a página:
+   caixa branca e canto reto. O contorno é de 3px e não de 2px porque aqui o
+   rótulo não encosta em nada — ele carrega sozinho o peso do sistema. No miolo
+   da página o rótulo é sempre a pílula amarela; se um terceiro branco aparecer
+   no meio, ele virou decoração e perdeu o sentido de marcar começo e fim. */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: var(--sd-border) solid var(--sd-ink);
+  background: var(--sd-white);
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: var(--sd-tracking-kicker);
+  box-shadow: var(--sd-shadow-sm);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--sd-yellow);
+  color: var(--sd-ink);
+}
+
+/* 800 e não 900: a Baloo 2 termina em 800. Pedir 900 só faz o navegador
+   travar no mesmo 800 — melhor o código dizer a verdade. */
+.font-display {
+  font-family: var(--sd-font-display);
+  font-weight: 800;
+  letter-spacing: var(--sd-tracking-display);
+}
+
+.tactile {
+  border: var(--sd-border) solid var(--sd-ink);
+  box-shadow: var(--sd-shadow-md);
+  transition: transform var(--sd-transition), box-shadow var(--sd-transition),
+    background var(--sd-transition);
+}
+
+.tactile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--sd-shadow-hover);
+}
+
+.tactile:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--sd-shadow-active);
+}
+
+.tactile:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--sd-purple);
+  outline-offset: 4px;
+}
+
+.checker {
+  background-image: linear-gradient(45deg, var(--sd-yellow) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--sd-yellow) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--sd-yellow) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--sd-yellow) 75%);
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-size: 20px 20px;
+}
+
+@keyframes sd-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes sd-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Loop do Tud no rodape. Folha de sprite de 34 quadros num grid 6x6,
+   tocada por background-position. Nao e video nem imagem animada de proposito:
+   a duracao de cada quadro varia muito (o telefone parado segura 542 ms, o
+   rugido troca a cada 42 ms) e so o @keyframes deixa marcar cada parada no
+   tempo certo. Tambem e o unico formato aqui que nao depende de suporte a codec.
+
+   A posicao base e o quadro do rugido: com prefers-reduced-motion a regra
+   global acima zera a animacao, o elemento volta ao estilo base e sobra a pose
+   mais legivel em vez de um telefone vazio. */
+.tud-loop {
+  background-image: url("/mascote/tud-rugido.webp");
+  background-repeat: no-repeat;
+  background-size: 600% 600%;
+  background-position: 80% 60%;
+  animation: tud-loop 4125ms step-end infinite;
+}
+
+@keyframes tud-loop {
+  0% { background-position: 0% 0%; }
+  5.0424% { background-position: 20% 0%; }
+  10.0848% { background-position: 40% 0%; }
+  11.103% { background-position: 60% 0%; }
+  13.1152% { background-position: 80% 0%; }
+  14.1333% { background-position: 100% 0%; }
+  16.1455% { background-position: 0% 20%; }
+  17.1636% { background-position: 20% 20%; }
+  19.1758% { background-position: 40% 20%; }
+  20.1939% { background-position: 60% 20%; }
+  22.2061% { background-position: 80% 20%; }
+  24.2182% { background-position: 100% 20%; }
+  26.2303% { background-position: 0% 40%; }
+  32.2909% { background-position: 20% 40%; }
+  40.3636% { background-position: 40% 40%; }
+  50.4727% { background-position: 60% 40%; }
+  52.4848% { background-position: 80% 40%; }
+  53.503% { background-position: 100% 40%; }
+  55.5152% { background-position: 0% 60%; }
+  56.5333% { background-position: 20% 60%; }
+  58.5455% { background-position: 40% 60%; }
+  59.5636% { background-position: 60% 60%; }
+  61.5758% { background-position: 80% 60%; }
+  64.6061% { background-position: 100% 60%; }
+  69.6485% { background-position: 0% 80%; }
+  70.6667% { background-position: 20% 80%; }
+  71.6848% { background-position: 40% 80%; }
+  73.697% { background-position: 60% 80%; }
+  74.7152% { background-position: 80% 80%; }
+  76.7273% { background-position: 100% 80%; }
+  77.7455% { background-position: 0% 100%; }
+  80.7758% { background-position: 20% 100%; }
+  82.7879% { background-position: 40% 100%; }
+  86.8364% { background-position: 60% 100%; }
+  100% { background-position: 60% 100%; }
+}

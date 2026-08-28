@@ -1,0 +1,64 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# design canvas: saida gerada pelo seeder (as fontes sao os .dc.html + canvas.json)
+docs/design-canvas/*.html
+!docs/design-canvas/*.dc.html
+
+# estado local de plugins (sqlite), nao versionar
+.claude/data/
+
+# iteracoes descartadas de arte gerada (o entregavel e public/mascote/elenco/)
+public/mascote/turminha/
+public/mascote/*.svg
+public/mascote/zoom.html
+public/mascote/preview.html
+
+# build da biblioteca (gerado por tsc)
+packages/*/dist/
+
+# design-sync: scripts preparados, saida gerada e estado de maquina
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

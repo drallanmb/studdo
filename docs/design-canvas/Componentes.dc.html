@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900&display=swap">
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf4;
+      color: #4a3220;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6d4aff; text-decoration: none; }
+    a:hover { color: #4a3220; }
+    .disp { font-family: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+    .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+    .spec { margin: 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.5; }
+  </style>
+</helmet>
+
+<div style="background: #fffcf4; padding: 48px 40px 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;">
+    <span style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">componentes</span>
+    <h1 class="disp" style="margin: 0; font-size: 44px; line-height: 0.98;">anatomia exata.</h1>
+    <p style="margin: 0; max-width: 660px; font-size: 16px; font-weight: 700; line-height: 1.5; color: #7a6650;">Cada peça abaixo está desenhada com os mesmos números do código em produção. Alvo de toque nunca abaixo de 44px.</p>
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 28px; line-height: 1.02;">botões</h2>
+
+  <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 26px 24px; box-shadow: 5px 5px 0 #4a3220; margin-bottom: 36px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 18px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b; box-shadow: 5px 5px 0 #4a3220; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;">Conhecer o tutor</span>
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;">Sou responsável</span>
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border: 3px solid #4a3220; border-radius: 12px; background: #4a3220; color: #ffffff; box-shadow: 5px 5px 0 #4a3220; font-size: 14px; font-weight: 900;">Testar grátis →</span>
+    </div>
+    <p class="spec">Primário / secundário / inverso · <span class="mono" style="font-size: 11.5px;">min-height 48px · padding 12px 24px · radius 12px · 900 · uppercase · tracking 0.06em</span></p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px;">
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">card</h2>
+      <div style="border: 3px solid #4a3220; border-radius: 16px; background: #f2c46b; padding: 24px; box-shadow: 7px 7px 0 #4a3220;">
+        <span style="display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #4a3220; border-radius: 8px; background: #ffffff; font-size: 24px; font-weight: 900; line-height: 1;">?</span>
+        <h3 class="disp" style="margin: 22px 0 0; font-size: 24px; line-height: 1.15;">Perguntas que guiam</h3>
+        <p style="margin: 12px 0 0; font-size: 15px; font-weight: 700; line-height: 1.6;">Cada pergunta ajuda a criança a pensar, testar ideias e chegar à resposta.</p>
+      </div>
+      <p class="spec">O glifo mora num quadrado branco de 44px, borda 3px, radius 8px. É assim que a landing marca uma feature — nunca emoji.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">chips e kicker</h2>
+      <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px; box-shadow: 5px 5px 0 #4a3220;">
+        <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">para cada fase</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+          <span style="display: inline-flex; align-items: center; padding: 8px 16px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-size: 14px; font-weight: 700;">✓ Leitura leve</span>
+          <span style="display: inline-flex; align-items: center; padding: 8px 16px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-size: 14px; font-weight: 700;">✓ Missões curtas</span>
+          <span style="display: inline-flex; align-items: center; padding: 6px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #ffffff; font-size: 13px; font-weight: 700;">Tempo real</span>
+        </div>
+      </div>
+      <p class="spec">Kicker tem sombra 3px; chip de conteúdo não tem sombra. Borda 2px nos dois.</p>
+    </div>
+
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px;">
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">abas</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px; border: 3px solid #4a3220; border-radius: 16px; background: #fffcf4; padding: 22px; box-shadow: 5px 5px 0 #4a3220;">
+        <div style="border: 3px solid #4a3220; border-radius: 16px; background: #f2c46b; padding: 16px; box-shadow: 6px 6px 0 #4a3220; transform: translate(-4px, -4px);">
+          <span class="disp" style="display: block; font-size: 20px;">Tutor</span>
+          <span style="display: block; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.35;">Tire dúvidas com pistas passo a passo.</span>
+        </div>
+        <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 16px;">
+          <span class="disp" style="display: block; font-size: 20px;">Jogo</span>
+          <span style="display: block; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.35;">Pratique com desafios rápidos e leves.</span>
+        </div>
+      </div>
+      <p class="spec">A selecionada levanta 4px e ganha sombra 6px. A inativa é branca e só troca de fundo no hover.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">progresso</h2>
+      <div style="display: flex; flex-direction: column; gap: 22px; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px 22px; box-shadow: 5px 5px 0 #4a3220;">
+        <div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 900;">
+            <span>Nível 1</span>
+            <span>40 XP</span>
+          </div>
+          <div style="height: 16px; overflow: hidden; border: 3px solid #4a3220; border-radius: 999px; background: #fffcf4;">
+            <div style="width: 40%; height: 100%; background: #f2c46b;"></div>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em;">
+            <span>Meta da sessão</span>
+            <span>3 / 6</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; height: 16px;">
+            <span style="border: 2px solid #4a3220; border-radius: 2px; background: #f2c46b;"></span>
+            <span style="border: 2px solid #4a3220; border-radius: 2px; background: #5bd6ff;"></span>
+            <span style="border: 2px solid #4a3220; border-radius: 2px; background: #ff6b4a;"></span>
+            <span style="border: 2px solid #4a3220; border-radius: 2px; background: #ffffff;"></span>
+            <span style="border: 2px solid #4a3220; border-radius: 2px; background: #ffffff;"></span>
+            <span style="border: 2px solid #4a3220; border-radius: 2px; background: #ffffff;"></span>
+          </div>
+        </div>
+      </div>
+      <p class="spec">Barra contínua: 16px de altura, borda 3px, trilha creme. Segmentada: borda 2px por bloco.</p>
+    </div>
+
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px;">
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">accordion</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 4px 4px 0 #4a3220;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 20px; font-size: 17px; font-weight: 900;">
+            <span>O tutor dá a resposta?</span>
+            <span style="display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-size: 20px; font-weight: 900; line-height: 1; transform: rotate(45deg);">+</span>
+          </div>
+          <p style="margin: 0; border-top: 2px solid #4a3220; padding: 16px 20px; font-size: 15px; font-weight: 700; line-height: 1.6; color: #7a6650;">Não. Ele oferece pistas e faz a pergunta certa.</p>
+        </div>
+        <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 4px 4px 0 #4a3220;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 20px; font-size: 17px; font-weight: 900;">
+            <span>Precisa instalar?</span>
+            <span style="display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-size: 20px; font-weight: 900; line-height: 1;">+</span>
+          </div>
+        </div>
+      </div>
+      <p class="spec">O <span class="mono" style="font-size: 11.5px;">+</span> gira 45° quando abre. Divisor interno de 2px, nunca 3px.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">balões de conversa</h2>
+      <div style="display: flex; flex-direction: column; gap: 18px; border: 3px solid #4a3220; border-radius: 16px; background: #f7f4ff; padding: 22px; box-shadow: 5px 5px 0 #4a3220;">
+        <p style="margin: 0; max-width: 84%; border: 3px solid #4a3220; border-radius: 16px 16px 16px 0; background: #ffffff; padding: 12px 14px; box-shadow: 4px 4px 0 #4a3220; font-size: 14px; font-weight: 700; line-height: 1.45;">Antes de calcular: o que uma fração representa para você?</p>
+        <p style="margin: 0 0 0 auto; max-width: 76%; border: 3px solid #4a3220; border-radius: 16px 16px 0 16px; background: #5bd6ff; padding: 12px 14px; box-shadow: 4px 4px 0 #4a3220; font-size: 14px; font-weight: 700; line-height: 1.45;">Uma parte de alguma coisa inteira.</p>
+        <p style="margin: 0; border: 3px solid #4a3220; border-radius: 16px; background: #fbe7c2; padding: 14px; box-shadow: 4px 4px 0 #4a3220; font-size: 14px; font-weight: 900; line-height: 1.45;">Isso! Agora imagine 8 fatias de pizza…</p>
+      </div>
+      <p class="spec">Tutor à esquerda com canto inferior-esquerdo reto e fundo branco. Aluno à direita, canto inferior-direito reto, fundo azul.</p>
+    </div>
+
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 28px; line-height: 1.02;">foco e alvo de toque</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;">
+
+    <div style="display: flex; gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b; box-shadow: 5px 5px 0 #4a3220; outline: 3px solid #6d4aff; outline-offset: 4px; font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em;">Com foco</span>
+      <p class="spec" style="font-size: 12.5px;"><span class="mono" style="font-size: 12px;">outline: 3px solid #6d4aff</span><br><span class="mono" style="font-size: 12px;">outline-offset: 4px</span><br>O roxo existe no sistema principalmente para isto.</p>
+    </div>
+
+    <div style="display: flex; gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <div style="display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 3px solid #4a3220; border-radius: 8px; background: #5bd6ff; box-shadow: 3px 3px 0 #4a3220; font-weight: 900;">44</div>
+      <p class="spec" style="font-size: 12.5px;">Piso de <strong style="color: #4a3220;">44px</strong> em qualquer alvo interativo; CTAs vão a 48px. É requisito de acessibilidade, não preferência estética.</p>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

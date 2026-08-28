@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900&display=swap">
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf4;
+      color: #4a3220;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6d4aff; text-decoration: none; }
+    a:hover { color: #4a3220; }
+    .disp { font-family: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+    .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+  </style>
+</helmet>
+
+<div style="background: #fffcf4; padding: 48px 40px 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;">
+    <span style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">tipografia</span>
+    <h1 class="disp" style="margin: 0; font-size: 44px; line-height: 0.98;">duas famílias, duas gorduras.</h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px;">
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <p class="mono" style="margin: 0 0 10px; font-size: 12px; font-weight: 700; color: #6d4aff;">--sd-font-display · .font-display</p>
+      <p class="disp" style="margin: 0; font-size: 40px; line-height: 1;">Aa Bb Cc</p>
+      <p style="margin: 12px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45;">Baloo 2<br>Peso 800 · tracking −0.045em</p>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <p class="mono" style="margin: 0 0 10px; font-size: 12px; font-weight: 700; color: #6d4aff;">--sd-font-body · padrão do body</p>
+      <p style="margin: 0; font-size: 40px; font-weight: 700; line-height: 1;">Aa Bb Cc</p>
+      <p style="margin: 12px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45;">Nunito<br>Pesos 700 e 900 · sem tracking</p>
+    </div>
+
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #fbe7c2; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220; margin-bottom: 44px;">
+    <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #ffffff; font-weight: 900; font-size: 19px; line-height: 1;">!</span>
+    <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">As duas famílias vêm do Google Fonts e são carregadas de verdade — antes o sistema pedia Arial Rounded MT Bold, que só existe em Windows com Office e em Mac, e a maior parte do público via um fallback. A Baloo 2 termina em <strong>800</strong>: pedir 900 trava no mesmo 800.</p>
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 20px; font-size: 30px; line-height: 1.02;">escala</h2>
+
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+
+    <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div>
+        <p class="disp" style="margin: 0; font-size: 16px;">Hero H1</p>
+        <p class="mono" style="margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.4;">2.5rem → 4rem<br>leading 0.98</p>
+      </div>
+      <p class="disp" style="margin: 0; font-size: 46px; line-height: 0.98;">Aprender pode clicar.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div>
+        <p class="disp" style="margin: 0; font-size: 16px;">H2 de seção</p>
+        <p class="mono" style="margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.4;">32px → 42px<br>leading 1.02</p>
+      </div>
+      <p class="disp" style="margin: 0; font-size: 36px; line-height: 1.02;">Um método que acompanha.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div>
+        <p class="disp" style="margin: 0; font-size: 16px;">H3 de card</p>
+        <p class="mono" style="margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.4;">24px / 18px<br>leading tight</p>
+      </div>
+      <p class="disp" style="margin: 0; font-size: 24px; line-height: 1.15;">Perguntas que guiam</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div>
+        <p class="disp" style="margin: 0; font-size: 16px;">Lead</p>
+        <p class="mono" style="margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.4;">18px · peso 700<br>leading 1.6 · muted</p>
+      </div>
+      <p style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.6; color: #7a6650;">A Studdo transforma cada dúvida em uma conversa guiada, no ritmo de quem está aprendendo.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div>
+        <p class="disp" style="margin: 0; font-size: 16px;">Corpo</p>
+        <p class="mono" style="margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.4;">16px / 14px<br>leading relaxed</p>
+      </div>
+      <p style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6;">O conteúdo importante reaparece antes de cair no esquecimento.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 20px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div>
+        <p class="disp" style="margin: 0; font-size: 16px;">Kicker</p>
+        <p class="mono" style="margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: #7a6650; line-height: 1.4;">12px · peso 900<br>caixa alta · 0.16em</p>
+      </div>
+      <p style="margin: 0; font-size: 12px; font-weight: 900; letter-spacing: 0.02em; color: #7a6650;">aprender com sentido</p>
+    </div>
+
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #f1edff; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220; margin-top: 28px;">
+    <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #ffffff; font-weight: 900; font-size: 17px; line-height: 1;">◎</span>
+    <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">Piso de <strong>14px</strong> em conteúdo real. Os tamanhos de 8 a 11px existem só dentro dos mockups de interface desenhados à mão — onde ninguém lê, só reconhece a forma.</p>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

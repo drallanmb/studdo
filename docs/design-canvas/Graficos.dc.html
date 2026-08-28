@@ -1,0 +1,246 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900&display=swap">
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf4;
+      color: #4a3220;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6d4aff; text-decoration: none; }
+    a:hover { color: #4a3220; }
+    .disp { font-family: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+    .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+    .checker {
+      background-image: linear-gradient(45deg, #f2c46b 25%, transparent 25%),
+        linear-gradient(-45deg, #f2c46b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f2c46b 75%),
+        linear-gradient(-45deg, transparent 75%, #f2c46b 75%);
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-size: 20px 20px;
+    }
+    .ico { width: 30px; height: 30px; stroke: #4a3220; fill: none; }
+    .icocell {
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      border: 3px solid #4a3220; border-radius: 12px; background: #ffffff;
+      padding: 16px 10px 12px; box-shadow: 3px 3px 0 #4a3220;
+    }
+    .icolabel { margin: 0; font-size: 12px; font-weight: 900; }
+    .glifo {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border: 3px solid #4a3220; border-radius: 8px; background: #ffffff;
+      font-size: 22px; font-weight: 900; line-height: 1;
+    }
+  </style>
+</helmet>
+
+<div style="background: #fffcf4; padding: 48px 44px 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;">
+    <span style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">sistema gráfico</span>
+    <h1 class="disp" style="margin: 0; font-size: 46px; line-height: 0.98;">três níveis de gráfico.</h1>
+    <p style="margin: 0; max-width: 780px; font-size: 16px; font-weight: 700; line-height: 1.5; color: #7a6650;">Tudo que não é texto nem componente cai em um destes três níveis. Cada um tem um trabalho diferente, e a regra que mais importa é: <strong>nunca colocar dois níveis no mesmo lugar</strong> — um ícone ao lado de um glifo na mesma lista faz a interface parecer montada por duas pessoas.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 48px;">
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px; box-shadow: 5px 5px 0 #4a3220;">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+        <span style="display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #4a3220; border-radius: 8px; background: #f2c46b; font-weight: 900; font-size: 18px; line-height: 1;">1</span>
+        <p class="disp" style="margin: 0; font-size: 22px;">Ícone</p>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 78px; border: 3px solid #4a3220; border-radius: 12px; background: #fffcf4; margin-bottom: 14px;">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke-linecap="round" stroke-width="2.5"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke-width="2.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+      </div>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5;"><strong>Trabalho: ação.</strong> Vive dentro de botão e de barra. É a única coisa que o usuário aperta.</p>
+      <p class="mono" style="margin: 10px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">viewBox 24 · stroke 2.5 · sem fill<br>renderizado a 18px</p>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px; box-shadow: 5px 5px 0 #4a3220;">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+        <span style="display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #4a3220; border-radius: 8px; background: #5bd6ff; font-weight: 900; font-size: 18px; line-height: 1;">2</span>
+        <p class="disp" style="margin: 0; font-size: 22px;">Glifo</p>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 78px; border: 3px solid #4a3220; border-radius: 12px; background: #fffcf4; margin-bottom: 14px;">
+        <span class="glifo">?</span>
+        <span class="glifo">★</span>
+      </div>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5;"><strong>Trabalho: marcar conceito.</strong> Encabeça um card de feature. Nunca é clicável — se for clicável, é ícone.</p>
+      <p class="mono" style="margin: 10px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">caractere tipográfico<br>quadrado 44px · borda 3px · radius 8</p>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px; box-shadow: 5px 5px 0 #4a3220;">
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+        <span style="display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid #4a3220; border-radius: 8px; background: #ff6b4a; font-weight: 900; font-size: 18px; line-height: 1;">3</span>
+        <p class="disp" style="margin: 0; font-size: 22px;">Ilustração</p>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 78px; border: 3px solid #4a3220; border-radius: 12px; background: #fffcf4; margin-bottom: 14px;">
+        <svg viewBox="0 0 60 60" style="width: 54px; height: 54px;" aria-hidden="true">
+          <circle cx="30" cy="30" r="21" fill="#e9a64c" stroke="#4a3220" stroke-width="4"/>
+          <circle cx="30" cy="32" r="14" fill="#f2c46b" stroke="#4a3220" stroke-width="4"/>
+          <circle cx="24" cy="30" r="3.4" fill="#4a3220"/>
+          <circle cx="36" cy="30" r="3.4" fill="#4a3220"/>
+        </svg>
+        <svg viewBox="0 0 60 60" style="width: 46px; height: 46px;" aria-hidden="true">
+          <path d="M12 44V18l18-6 18 6v26z" fill="#f2c46b" stroke="#4a3220" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M30 12v32" stroke="#4a3220" stroke-width="4"/>
+        </svg>
+      </div>
+      <p style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5;"><strong>Trabalho: narrativa.</strong> Personagens e objetos. Ocupa espaço próprio, nunca cabe dentro de um botão.</p>
+      <p class="mono" style="margin: 10px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">contorno grosso · fill chapado<br>ver artboard Personagens</p>
+    </div>
+
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 8px; font-size: 30px; line-height: 1.02;">o conjunto de ícones</h2>
+  <p style="margin: 0 0 18px; max-width: 780px; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: #7a6650;">Sete ícones em uso, extraídos do código do tutor. Traço aberto para estado e contorno; preenchido só para transporte — play e pause, onde a silhueta cheia lê mais rápido.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px;">
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke-linecap="round" stroke-width="2.5"/></svg>
+      <p class="icolabel">menu</p>
+    </div>
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke-width="2.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+      <p class="icolabel">timer</p>
+    </div>
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="#4a3220" stroke="none"/></svg>
+      <p class="icolabel">focar</p>
+    </div>
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5.5h4v13h-4zM13.5 5.5h4v13h-4z" fill="#4a3220" stroke="none"/></svg>
+      <p class="icolabel">pausar</p>
+    </div>
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5V4.75M6.5 4.75h3.75M6.5 4.75A8 8 0 1 1 4.1 13" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+      <p class="icolabel">reiniciar</p>
+    </div>
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke-linecap="round" stroke-width="2.75"/></svg>
+      <p class="icolabel">fechar</p>
+    </div>
+
+    <div class="icocell">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H11l-4.5 3v-3H5z" stroke-linejoin="round" stroke-width="2.5"/><path d="M9 10.5h6" stroke-linecap="round" stroke-width="2.5"/></svg>
+      <p class="icolabel">feedback</p>
+    </div>
+
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #fbe7c2; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220; margin-bottom: 48px;">
+    <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #ffffff; font-weight: 900; font-size: 18px; line-height: 1;">!</span>
+    <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.5;">O <span class="mono" style="font-size: 13px;">fechar</span> usa traço <strong>2.75</strong> e não 2.5. É deliberado: duas diagonais soltas parecem mais finas que formas fechadas do mesmo peso, e o X precisava ganhar corpo para não sumir ao lado dos outros. Ao desenhar um ícone novo só de diagonais, use 2.75.</p>
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 30px; line-height: 1.02;">peso de traço em três escalas</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 48px;">
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <p class="disp" style="margin: 0 0 12px; font-size: 19px;">Borda de componente</p>
+      <div style="height: 54px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b; margin-bottom: 12px;"></div>
+      <p style="margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5;"><span class="mono" style="font-size: 12.5px;">3px absolutos</span> — não escala. Card pequeno e seção inteira têm a mesma borda.</p>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <p class="disp" style="margin: 0 0 12px; font-size: 19px;">Traço de ícone</p>
+      <div style="display: grid; place-items: center; height: 54px; border: 3px solid #4a3220; border-radius: 12px; background: #fffcf4; margin-bottom: 12px;">
+        <svg style="width: 18px; height: 18px; stroke: #4a3220; fill: none;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke-width="2.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/></svg>
+      </div>
+      <p style="margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5;"><span class="mono" style="font-size: 12.5px;">2.5 em viewBox 24</span> — a 18px isso dá cerca de 1,9px na tela, propositalmente mais leve que a borda.</p>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <p class="disp" style="margin: 0 0 12px; font-size: 19px;">Contorno de ilustração</p>
+      <div style="display: grid; place-items: center; height: 54px; border: 3px solid #4a3220; border-radius: 12px; background: #fffcf4; margin-bottom: 12px;">
+        <svg viewBox="0 0 60 60" style="width: 44px; height: 44px;" aria-hidden="true"><circle cx="30" cy="30" r="22" fill="#f2c46b" stroke="#4a3220" stroke-width="5"/></svg>
+      </div>
+      <p style="margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5;"><span class="mono" style="font-size: 12.5px;">grosso e proporcional</span> — escala junto com o desenho, para o personagem ler a 24px e a 400px.</p>
+    </div>
+
+  </div>
+
+  <p style="margin: -28px 0 48px; max-width: 900px; font-size: 14.5px; font-weight: 700; line-height: 1.55;">A hierarquia de peso é o que faz os três níveis conviverem: <strong>borda mais pesada que ícone, ilustração mais pesada que borda</strong>. Inverter qualquer par faz o gráfico brigar com o container.</p>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 30px; line-height: 1.02;">glifos em uso</h2>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+    <span class="glifo">?</span>
+    <span class="glifo">↻</span>
+    <span class="glifo">≋</span>
+    <span class="glifo">✓</span>
+    <span class="glifo">+</span>
+    <span class="glifo">★</span>
+    <span class="glifo">→</span>
+    <span class="glifo">◎</span>
+    <span class="glifo">⌁</span>
+  </div>
+  <p style="margin: 0 0 48px; max-width: 900px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: #7a6650;">Nove glifos, um por conceito do método. Vêm da fonte, então herdam peso e cor de graça e nunca desalinham. <strong>Emoji não entra aqui</strong> — traz cor própria, quebra o contorno e destoa do resto.</p>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 30px; line-height: 1.02;">padrões e formas decorativas</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;">
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div class="checker" style="height: 104px; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 14px 16px 16px;">
+        <p class="disp" style="margin: 0; font-size: 18px;">Xadrez</p>
+        <p style="margin: 6px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45;">Quadrículos de 20px. Uso reservado: fundo da seção de CTA final. Um por página.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="display: grid; place-items: center; height: 104px; background: #fffcf4; border-bottom: 3px solid #4a3220;">
+        <span style="display: block; width: 62px; height: 62px; border: 3px solid #4a3220; border-radius: 18px; background: #f2c46b; transform: rotate(12deg);"></span>
+      </div>
+      <div style="padding: 14px 16px 16px;">
+        <p class="disp" style="margin: 0; font-size: 18px;">Bloco girado</p>
+        <p style="margin: 6px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45;">Quadrado de canto redondo, girado 12°, atrás do conteúdo. Preenche fundo sem competir.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="display: grid; place-items: center; height: 104px; background: #fffcf4; border-bottom: 3px solid #4a3220;">
+        <span style="display: block; width: 72px; height: 66px; border: 3px solid #4a3220; border-radius: 42%; background: #5bd6ff;"></span>
+      </div>
+      <div style="padding: 14px 16px 16px;">
+        <p class="disp" style="margin: 0; font-size: 18px;">Blob</p>
+        <p style="margin: 6px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45;">Raio em porcentagem, entre 40% e 45%. Moldura orgânica para retrato e avatar.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 104px; background: #fffcf4; border-bottom: 3px solid #4a3220;">
+        <span style="display: block; width: 30px; height: 30px; border: 3px solid #4a3220; background: #f2c46b; transform: rotate(-3deg);"></span>
+        <span style="display: block; width: 30px; height: 30px; border: 3px solid #4a3220; background: #f2c46b; transform: rotate(3deg);"></span>
+        <span style="display: block; width: 30px; height: 30px; border: 3px solid #4a3220; background: #ffffff; transform: rotate(-2deg);"></span>
+      </div>
+      <div style="padding: 14px 16px 16px;">
+        <p class="disp" style="margin: 0; font-size: 18px;">Rotação viva</p>
+        <p style="margin: 6px 0 0; font-size: 13.5px; font-weight: 700; line-height: 1.45;">±1°, ±2° e ±3° em chips e selos. Fora dessa faixa vira erro de alinhamento, não intenção.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

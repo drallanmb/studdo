@@ -1,0 +1,63 @@
+/* Baloo 2 (display) e Nunito (corpo) substituem Arial Rounded MT Bold e
+   Trebuchet MS, que sao fontes de sistema e nao existem fora de Windows/Mac.
+   Sem isto toda tela gerada pelo agente de design sai em serifada de fallback. */
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900;1000&display=swap");
+
+/* Studdo — tokens do design system.
+   Valores extraídos de src/app/globals.css do produto. A referência escrita
+   completa é design.md na raiz do repositório. */
+
+:root {
+  /* Cor — família amarela */
+  --sd-yellow: #f2c46b;
+  --sd-yellow-soft: #fbe7c2;
+  --sd-cream: #fffcf4;
+  --sd-white: #ffffff;
+
+  /* Cor — família tinta */
+  --sd-ink: #4a3220;
+  --sd-muted: #7a6650;
+
+  /* Cor — acentos */
+  --sd-coral: #ff6b4a;
+  --sd-sky: #5bd6ff;
+  --sd-purple: #6d4aff;
+
+  /* Cor — lavanda */
+  --sd-lav-50: #f7f4ff;
+  --sd-lav-100: #f1edff;
+  --sd-lav-200: #d8c9ff;
+  --sd-lav-300: #c9b9ff;
+
+  /* Elevação — sombra sólida, deslocamento igual nos dois eixos, blur zero */
+  --sd-shadow-sm: 3px 3px 0 var(--sd-ink);
+  --sd-shadow-md: 5px 5px 0 var(--sd-ink);
+  --sd-shadow-lg: 8px 8px 0 var(--sd-ink);
+  --sd-shadow-hover: 7px 7px 0 var(--sd-ink);
+  --sd-shadow-active: 2px 2px 0 var(--sd-ink);
+
+  /* Contorno */
+  --sd-border: 3px;
+  --sd-border-thin: 2px;
+
+  /* Raio */
+  --sd-radius-sm: 8px;
+  --sd-radius-md: 12px;
+  --sd-radius-lg: 16px;
+  --sd-radius-xl: 24px;
+  --sd-radius-pill: 999px;
+
+  /* Tipografia */
+  --sd-font-display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --sd-font-body: Nunito, "Trebuchet MS", Arial, sans-serif;
+  --sd-tracking-display: -0.045em;
+  --sd-tracking-caps: 0.06em;
+  --sd-tracking-kicker: 0.02em;
+
+  /* Alvo de toque — piso de acessibilidade, não preferência estética */
+  --sd-target: 44px;
+  --sd-target-lg: 48px;
+
+  /* Movimento */
+  --sd-transition: 150ms ease;
+}

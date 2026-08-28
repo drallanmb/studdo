@@ -1,0 +1,292 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900&display=swap">
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf4;
+      color: #4a3220;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6d4aff; text-decoration: none; }
+    a:hover { color: #4a3220; }
+    .disp { font-family: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+    .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+  </style>
+</helmet>
+
+<div style="background: #fffcf4; padding: 48px 40px 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px;">
+    <span style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">fundamentos</span>
+    <h1 class="disp" style="margin: 0; font-size: 52px; line-height: 0.98;">Studdo — design system</h1>
+    <p style="margin: 0; max-width: 660px; font-size: 17px; font-weight: 700; line-height: 1.5; color: #7a6650;">Extraído do código real: <span class="mono" style="font-size: 15px;">src/app/globals.css</span> e os componentes em produção. Regra geral do sistema: contorno de tinta de 3px mais sombra sólida deslocada, sem blur.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+    <h2 class="disp" style="margin: 0; font-size: 30px; line-height: 1.02;">tokens de cor</h2>
+    <p style="margin: 0; font-size: 14px; font-weight: 700; color: #7a6650;">Declarados em <span class="mono" style="font-size: 13px;">:root</span> e expostos no bloco <span class="mono" style="font-size: 13px;">@theme inline</span>.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 48px;">
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #f2c46b; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-yellow</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#f2c46b</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">bg-solar · text-solar</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">CTA primário, destaque, estado selecionado.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #fbe7c2; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-yellow-soft</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#fbe7c2</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">bg-solar-soft</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Faixas de seção, hover de item de menu.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #fffcf4; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-cream</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#fffcf4</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">bg-background · bg-solar-cream</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Fundo do body e de seções neutras.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #4a3220; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-ink</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#4a3220</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">border-ink · text-ink · bg-ink</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Toda borda, todo texto, toda sombra.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #7a6650; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-muted</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#7a6650</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">text-muted-ink</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Texto de apoio, kickers, legendas.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #ff6b4a; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-coral</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#ff6b4a</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">bg-coral</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Alerta, encerrar sessão, contador.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #5bd6ff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-sky</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#5bd6ff</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">bg-sky-pop</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Fala do aluno, cards secundários.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #6d4aff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-purple</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#6d4aff</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #6d4aff;">bg-purple-pop · outline-purple-pop</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Anel de foco e gráficos de dashboard.</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220; overflow: hidden;">
+      <div style="height: 76px; background: #ffffff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 12px 14px 14px;">
+        <p class="mono" style="margin: 0; font-size: 13px; font-weight: 700;">--sd-white</p>
+        <p class="disp" style="margin: 4px 0 0; font-size: 17px;">#ffffff</p>
+        <p class="mono" style="margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #7a6650;">sem utilitário — usa-se bg-white</p>
+        <p style="margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.35;">Superfície de card. Token órfão hoje.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 24px 26px 26px; box-shadow: 5px 5px 0 #4a3220; margin-bottom: 48px;">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px;">
+      <span style="display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #fbe7c2; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">migra&ccedil;&atilde;o</span>
+      <p class="disp" style="margin: 0; font-size: 24px; line-height: 1.05;">A paleta virou pastel em 26/08/2026</p>
+    </div>
+
+    <p style="margin: 0 0 22px; max-width: 720px; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: #7a6650;">Cinco tokens mudaram de valor para acompanhar o mascote Tud. Coral, azul e roxo ficaram como estavam, por decis&atilde;o expl&iacute;cita.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <span style="flex-shrink: 0; width: 30px; height: 30px; border: 2px solid #7a6650; border-radius: 8px; background: #ffd60a;"></span>
+          <span class="disp" style="font-size: 16px; color: #7a6650;">&#8594;</span>
+          <span style="flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #f2c46b; box-shadow: 3px 3px 0 #4a3220;"></span>
+        </div>
+        <div>
+          <p class="mono" style="margin: 0; font-size: 11.5px; font-weight: 700; color: #6d4aff;">--sd-yellow</p>
+          <p class="mono" style="margin: 5px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45;"><span style="color: #7a6650; text-decoration: line-through;">#ffd60a</span><br>#f2c46b</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <span style="flex-shrink: 0; width: 30px; height: 30px; border: 2px solid #7a6650; border-radius: 8px; background: #fff4a8;"></span>
+          <span class="disp" style="font-size: 16px; color: #7a6650;">&#8594;</span>
+          <span style="flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #fbe7c2; box-shadow: 3px 3px 0 #4a3220;"></span>
+        </div>
+        <div>
+          <p class="mono" style="margin: 0; font-size: 11.5px; font-weight: 700; color: #6d4aff;">--sd-yellow-soft</p>
+          <p class="mono" style="margin: 5px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45;"><span style="color: #7a6650; text-decoration: line-through;">#fff4a8</span><br>#fbe7c2</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <span style="flex-shrink: 0; width: 30px; height: 30px; border: 2px solid #7a6650; border-radius: 8px; background: #fffdf2;"></span>
+          <span class="disp" style="font-size: 16px; color: #7a6650;">&#8594;</span>
+          <span style="flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #fffcf4; box-shadow: 3px 3px 0 #4a3220;"></span>
+        </div>
+        <div>
+          <p class="mono" style="margin: 0; font-size: 11.5px; font-weight: 700; color: #6d4aff;">--sd-cream</p>
+          <p class="mono" style="margin: 5px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45;"><span style="color: #7a6650; text-decoration: line-through;">#fffdf2</span><br>#fffcf4</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <span style="flex-shrink: 0; width: 30px; height: 30px; border: 2px solid #7a6650; border-radius: 8px; background: #231f20;"></span>
+          <span class="disp" style="font-size: 16px; color: #7a6650;">&#8594;</span>
+          <span style="flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #4a3220; box-shadow: 3px 3px 0 #4a3220;"></span>
+        </div>
+        <div>
+          <p class="mono" style="margin: 0; font-size: 11.5px; font-weight: 700; color: #6d4aff;">--sd-ink</p>
+          <p class="mono" style="margin: 5px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45;"><span style="color: #7a6650; text-decoration: line-through;">#231f20</span><br>#4a3220</p>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <span style="flex-shrink: 0; width: 30px; height: 30px; border: 2px solid #7a6650; border-radius: 8px; background: #665f55;"></span>
+          <span class="disp" style="font-size: 16px; color: #7a6650;">&#8594;</span>
+          <span style="flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #7a6650; box-shadow: 3px 3px 0 #4a3220;"></span>
+        </div>
+        <div>
+          <p class="mono" style="margin: 0; font-size: 11.5px; font-weight: 700; color: #6d4aff;">--sd-muted</p>
+          <p class="mono" style="margin: 5px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45;"><span style="color: #7a6650; text-decoration: line-through;">#665f55</span><br>#7a6650</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;">
+      <p style="margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5;">O amarelo saiu de um quase-neon para o tom do corpo do le&atilde;o; a tinta saiu do quase-preto para o marrom do contorno dele. Soft, creme e muted acompanharam por coer&ecirc;ncia de fam&iacute;lia &mdash; sem isso o amarelo frio antigo brigava com o mel.</p>
+      <p style="margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5;">Contraste verificado: tinta sobre creme <strong>11,6:1</strong>, tinta sobre amarelo <strong>7,3:1</strong>. Os dois passam AA com folga. O mascote e a interface passam a compartilhar dois valores &mdash; o amarelo e a tinta &mdash; e &eacute; isso que faz o Tud parecer parte do produto.</p>
+    </div>
+
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+    <h2 class="disp" style="margin: 0; font-size: 30px; line-height: 1.02;">lavandas, agora com token</h2>
+    <p style="margin: 0; max-width: 700px; font-size: 14px; font-weight: 700; line-height: 1.45; color: #7a6650;">Eram cinco valores hardcoded sem nome. O pacote declarou quatro deles como escala. Falta o creme quente do log do tutor, e falta os componentes da landing trocarem o hex cru pelo utilitário.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 48px;">
+
+    <div style="border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 3px 3px 0 #4a3220; overflow: hidden;">
+      <div style="height: 60px; background: #f7f4ff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 10px 11px 12px;">
+        <p class="disp" style="margin: 0; font-size: 15px;">#f7f4ff</p>
+        <p class="mono" style="margin: 5px 0 0; font-size: 11px; font-weight: 700; color: #6d4aff;">--sd-lav-50</p>
+        <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.3;">Chat do hero</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 3px 3px 0 #4a3220; overflow: hidden;">
+      <div style="height: 60px; background: #f1edff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 10px 11px 12px;">
+        <p class="disp" style="margin: 0; font-size: 15px;">#f1edff</p>
+        <p class="mono" style="margin: 5px 0 0; font-size: 11px; font-weight: 700; color: #6d4aff;">--sd-lav-100</p>
+        <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.3;">Seção FAQ</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 3px 3px 0 #4a3220; overflow: hidden;">
+      <div style="height: 60px; background: #d8c9ff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 10px 11px 12px;">
+        <p class="disp" style="margin: 0; font-size: 15px;">#d8c9ff</p>
+        <p class="mono" style="margin: 5px 0 0; font-size: 11px; font-weight: 700; color: #6d4aff;">--sd-lav-200</p>
+        <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.3;">3º card de método</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 3px 3px 0 #4a3220; overflow: hidden;">
+      <div style="height: 60px; background: #c9b9ff; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 10px 11px 12px;">
+        <p class="disp" style="margin: 0; font-size: 15px;">#c9b9ff</p>
+        <p class="mono" style="margin: 5px 0 0; font-size: 11px; font-weight: 700; color: #6d4aff;">--sd-lav-300</p>
+        <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.3;">Card "Escolas"</p>
+      </div>
+    </div>
+
+    <div style="border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 3px 3px 0 #4a3220; overflow: hidden;">
+      <div style="height: 60px; background: #faf8ef; border-bottom: 3px solid #4a3220;"></div>
+      <div style="padding: 10px 11px 12px;">
+        <p class="disp" style="margin: 0; font-size: 15px;">#faf8ef</p>
+        <p class="mono" style="margin: 5px 0 0; font-size: 11px; font-weight: 700; color: #6d4aff;">--sd-cream-warm</p>
+        <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.3;">Log do tutor</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;">
+    <h2 class="disp" style="margin: 0; font-size: 30px; line-height: 1.02;">regras de aplicação</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #f2c46b; font-weight: 900; font-size: 17px; line-height: 1;">1</span>
+      <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">Borda é <strong>sempre</strong> ink. Não existe borda colorida no sistema.</p>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #5bd6ff; font-weight: 900; font-size: 17px; line-height: 1;">2</span>
+      <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">Amarelo é ação, não fundo. Em área grande ele perde a função de chamar o toque.</p>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #ff6b4a; font-weight: 900; font-size: 17px; line-height: 1;">3</span>
+      <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">Texto sobre amarelo, azul ou lavanda é ink. Sobre ink ou roxo, é branco.</p>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 16px 18px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #6d4aff; color: #ffffff; font-weight: 900; font-size: 17px; line-height: 1;">4</span>
+      <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">Nenhum gradiente. A única exceção é o fundo do hero, e ela não se replica.</p>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900&display=swap">
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf4;
+      color: #4a3220;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6d4aff; text-decoration: none; }
+    a:hover { color: #4a3220; }
+    .disp { font-family: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+    .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+  </style>
+</helmet>
+
+<div style="background: #fffcf4; padding: 48px 40px 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px;">
+    <span style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #f2c46b; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">elevação</span>
+    <h1 class="disp" style="margin: 0; font-size: 44px; line-height: 0.98;">O sistema <span style="background: #f2c46b; padding: 0 8px;">.tactile</span></h1>
+    <p style="margin: 0; max-width: 640px; font-size: 16px; font-weight: 700; line-height: 1.5; color: #7a6650;">Sombra sólida, deslocamento igual nos dois eixos, blur zero, cor ink. O elemento se move quando você toca nele — é isso que faz a interface parecer física.</p>
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 28px; line-height: 1.02;">os três estados</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 44px;">
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: grid; place-items: center; height: 116px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b; box-shadow: 5px 5px 0 #4a3220;">
+        <span class="disp" style="font-size: 19px;">Repouso</span>
+      </div>
+      <p class="mono" style="margin: 0; font-size: 12px; font-weight: 700; line-height: 1.5;">border 3px<br>shadow 5px 5px 0</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: grid; place-items: center; height: 116px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b; box-shadow: 7px 7px 0 #4a3220; transform: translate(-2px, -2px);">
+        <span class="disp" style="font-size: 19px;">Hover</span>
+      </div>
+      <p class="mono" style="margin: 0; font-size: 12px; font-weight: 700; line-height: 1.5; color: #6d4aff;">translate(−2px, −2px)<br>shadow 7px 7px 0</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: grid; place-items: center; height: 116px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b; box-shadow: 2px 2px 0 #4a3220; transform: translate(3px, 3px);">
+        <span class="disp" style="font-size: 19px;">Active</span>
+      </div>
+      <p class="mono" style="margin: 0; font-size: 12px; font-weight: 700; line-height: 1.5; color: #6d4aff;">translate(3px, 3px)<br>shadow 2px 2px 0</p>
+    </div>
+
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
+    <h2 class="disp" style="margin: 0; font-size: 28px; line-height: 1.02;">escala proposta: três níveis</h2>
+    <p style="margin: 0; max-width: 700px; font-size: 14px; font-weight: 700; line-height: 1.45; color: #7a6650;">Hoje o código tem oito tamanhos de sombra diferentes, do 2px ao 9px, todos com o hex cru. Três bastam.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-bottom: 32px;">
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: grid; place-items: center; height: 100px; border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 3px 3px 0 #4a3220;">
+        <span class="disp" style="font-size: 22px;">sm</span>
+      </div>
+      <p style="margin: 0; font-size: 13px; font-weight: 700; line-height: 1.45;"><span class="mono" style="font-size: 12px;">3px 3px 0</span><br>Chip, badge, ícone, item de trilha.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: grid; place-items: center; height: 100px; border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 5px 5px 0 #4a3220;">
+        <span class="disp" style="font-size: 22px;">md</span>
+      </div>
+      <p style="margin: 0; font-size: 13px; font-weight: 700; line-height: 1.45;"><span class="mono" style="font-size: 12px;">5px 5px 0</span><br>Card, botão, menu. É o <span class="mono" style="font-size: 12px;">.tactile</span>.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: grid; place-items: center; height: 100px; border: 3px solid #4a3220; border-radius: 12px; background: #ffffff; box-shadow: 8px 8px 0 #4a3220;">
+        <span class="disp" style="font-size: 22px;">lg</span>
+      </div>
+      <p style="margin: 0; font-size: 13px; font-weight: 700; line-height: 1.45;"><span class="mono" style="font-size: 12px;">8px 8px 0</span><br>Moldura de produto, CTA final.</p>
+    </div>
+
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 16px 18px; box-shadow: 4px 4px 0 #6d4aff; margin-bottom: 44px;">
+    <span style="display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 3px solid #4a3220; border-radius: 8px; background: #6d4aff; color: #ffffff; font-weight: 900; font-size: 17px; line-height: 1;">★</span>
+    <p style="margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45;">Exceção única e intencional — este próprio card a demonstra: <span class="mono" style="font-size: 13px;">shadow 4px 4px 0 #6d4aff</span> marca a aba de idade selecionada sobre fundo ink. É a única sombra que não é de tinta.</p>
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 28px; line-height: 1.02;">espessura de borda</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 44px;">
+
+    <div style="display: flex; gap: 16px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div style="flex-shrink: 0; width: 60px; height: 60px; border: 3px solid #4a3220; border-radius: 8px; background: #f2c46b;"></div>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">3px</p>
+        <p style="margin: 4px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4;">Padrão absoluto. Card, botão, seção, moldura.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: center; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220;">
+      <div style="flex-shrink: 0; width: 60px; height: 60px; border: 2px solid #4a3220; border-radius: 8px; background: #5bd6ff;"></div>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">2px</p>
+        <p style="margin: 4px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4;">Só em elementos até 32px: bolinha, chip, trilha.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="disp" style="margin: 0 0 18px; font-size: 28px; line-height: 1.02;">raios</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;">
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 999px; background: #fbe7c2;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">full</span><br>Pílula, avatar, progresso</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 8px; background: #fbe7c2;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">8px</span><br>Chip, ícone, item de menu</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 12px; background: #f2c46b;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">12px</span><br><strong>Botão</strong></p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 16px; background: #f2c46b;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">16px</span><br><strong>Card</strong></p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 24px; background: #5bd6ff;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">24px</span><br>Painel grande</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 28px; background: #5bd6ff;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">28px</span><br>Moldura de produto</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 32px; background: #d8c9ff;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">32px</span><br>Bloco de CTA final</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="height: 74px; border: 3px solid #4a3220; border-radius: 16px 16px 16px 0; background: #ffffff;"></div>
+      <p style="margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4;"><span class="disp" style="font-size: 15px;">balão</span><br>Um canto reto marca quem fala</p>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

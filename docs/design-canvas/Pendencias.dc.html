@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;900&display=swap">
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf4;
+      color: #4a3220;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6d4aff; text-decoration: none; }
+    a:hover { color: #4a3220; }
+    .disp { font-family: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; font-weight: 800; letter-spacing: -0.045em; }
+    .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace; }
+  </style>
+</helmet>
+
+<div style="background: #fffcf4; padding: 48px 36px 56px;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px;">
+    <span style="display: inline-flex; align-self: flex-start; align-items: center; min-height: 32px; padding: 4px 12px; border: 2px solid #4a3220; border-radius: 999px; background: #ff6b4a; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; box-shadow: 3px 3px 0 #4a3220;">decisões abertas</span>
+    <h1 class="disp" style="margin: 0; font-size: 40px; line-height: 0.98;">o que ainda não é regra.</h1>
+    <p style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.5; color: #7a6650;">Seis pontos que precisam da sua decisão antes de entrarem no sistema. Em ordem de impacto.</p>
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #fbe7c2; padding: 18px 20px; box-shadow: 5px 5px 0 #4a3220; margin-bottom: 32px;">
+    <span style="display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 3px solid #4a3220; border-radius: 999px; background: #ffffff; font-weight: 900; font-size: 18px; line-height: 1;">✓</span>
+    <div>
+      <p class="disp" style="margin: 0; font-size: 19px;">Resolvido: <span style="text-decoration: line-through; text-decoration-thickness: 3px;">bg-solar-cream não existia</span></p>
+      <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.5;">A classe era usada 16 vezes sem estar declarada no <span class="mono" style="font-size: 13px;">@theme inline</span>, então não era gerada — o painel de demo renderizava amarelo e a trilha de XP do tutor idem. O token foi adicionado e a classe consta da saída compilada.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px;">
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 3px solid #4a3220; border-radius: 8px; background: #ff6b4a; font-weight: 900; font-size: 19px; line-height: 1;">1</span>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">Resolvido: a marca chama-se Studdo</p>
+        <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.55;">Os tokens passaram a <span class="mono" style="font-size: 12.5px;">--sd-*</span> no pacote, as animações a <span class="mono" style="font-size: 12.5px;">sd-float</span> e <span class="mono" style="font-size: 12.5px;">sd-blink</span>, e a copy visível foi trocada. A palavra <em>solar</em> sobreviveu num papel só: o nome do tom amarelo — nome de cor, não de marca.</p>
+        <p style="margin: 10px 0 0; font-size: 13.5px; font-weight: 900; color: #6d4aff;">Decidido em 27/08/2026. O que ainda diz Solar está todo na pasta órfã do item 6.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 3px solid #4a3220; border-radius: 8px; background: #f2c46b; font-weight: 900; font-size: 19px; line-height: 1;">2</span>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">Sombras hardcoded</p>
+        <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.55;">78 ocorrências do hex cru <span class="mono" style="font-size: 12.5px;">#4a3220</span> em sombras e traços de SVG, em oito tamanhos de sombra diferentes, enquanto <span class="mono" style="font-size: 12.5px;">--sd-shadow-md</span> existe e é usado só no <span class="mono" style="font-size: 12.5px;">.tactile</span>.</p>
+        <p style="margin: 10px 0 0; font-size: 13.5px; font-weight: 900; color: #6d4aff;">Decidir: aceitar a escala de três níveis do artboard Elevação.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 3px solid #4a3220; border-radius: 8px; background: #d8c9ff; font-weight: 900; font-size: 19px; line-height: 1;">3</span>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">Lavandas: quase resolvido</p>
+        <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.55;">O pacote declarou quatro como <span class="mono" style="font-size: 12.5px;">--sd-lav-50</span> a <span class="mono" style="font-size: 12.5px;">--sd-lav-300</span>. Falta o <span class="mono" style="font-size: 12.5px;">#faf8ef</span> do log do tutor, e falta a landing largar o hex cru.</p>
+        <p style="margin: 10px 0 0; font-size: 13.5px; font-weight: 900; color: #6d4aff;">Falta: nomear o creme quente e migrar os componentes.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 3px solid #4a3220; border-radius: 8px; background: #5bd6ff; font-weight: 900; font-size: 19px; line-height: 1;">4</span>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">Emoji contra glifo</p>
+        <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.55;">A landing marca features com glifos tipográficos dentro de um quadrado branco. O wizard do tutor usa emoji coloridos. Duas linguagens de ícone convivendo no mesmo produto.</p>
+        <p style="margin: 10px 0 0; font-size: 13.5px; font-weight: 900; color: #6d4aff;">Decidir: o wizard é a tela mais nova — isso é intenção ou herança?</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 3px solid #4a3220; border-radius: 8px; background: #fbe7c2; font-weight: 900; font-size: 19px; line-height: 1;">5</span>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">Token órfão</p>
+        <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.55;"><span class="mono" style="font-size: 12.5px;">--sd-white</span> está declarado e nunca é referenciado — o código usa <span class="mono" style="font-size: 12.5px;">bg-white</span> direto.</p>
+        <p style="margin: 10px 0 0; font-size: 13.5px; font-weight: 900; color: #6d4aff;">Decidir: remover ou expor no @theme.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: flex-start; border: 3px solid #4a3220; border-radius: 16px; background: #ffffff; padding: 20px 22px; box-shadow: 5px 5px 0 #4a3220;">
+      <span style="display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 3px solid #4a3220; border-radius: 8px; background: #7a6650; color: #ffffff; font-weight: 900; font-size: 19px; line-height: 1;">6</span>
+      <div>
+        <p class="disp" style="margin: 0; font-size: 20px;">Pasta órfã</p>
+        <p style="margin: 8px 0 0; font-size: 14px; font-weight: 700; line-height: 1.55;">Dez arquivos e cerca de 470 linhas que nenhuma rota importa, carregando um subsistema divergente com superfícies escuras e um <span class="mono" style="font-size: 12.5px;">TactileLink</span> que o resto do projeto não usa.</p>
+        <p style="margin: 10px 0 0; font-size: 13.5px; font-weight: 900; color: #6d4aff;">Decidir: promover o TactileLink a compartilhado, ou apagar a pasta.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="border: 3px solid #4a3220; border-radius: 16px; background: #f2c46b; padding: 22px 24px; box-shadow: 7px 7px 0 #4a3220; margin-top: 32px;">
+    <p class="disp" style="margin: 0; font-size: 22px;">O que está sólido</p>
+    <p style="margin: 12px 0 0; font-size: 14.5px; font-weight: 700; line-height: 1.6;">Piso de 44px nos alvos de toque. <span class="mono" style="font-size: 13px;">prefers-reduced-motion</span> tratado globalmente. Hierarquia de heading correta. <span class="mono" style="font-size: 13px;">aria-*</span> em abas, accordion e progressbar. Skip-link no topo. E o par borda-3px mais sombra-dura aplicado com disciplina real em todo o produto.</p>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
